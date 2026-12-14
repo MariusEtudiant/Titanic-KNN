@@ -1,7 +1,3 @@
-#MARIUS CASAMIAN L3IA
-#cm205773, marius.casamian@etu.unice.fr
-#TP1: Python, Pandas, Numpy, KNN
-
 import pandas as pd
 import numpy as np
 from KNN import KNN_algo
@@ -28,7 +24,6 @@ if __name__ == '__main__':
 
     print(f"Taux de survie par classe :\n{data.groupby('Pclass')['Survived'].mean() * 100}")
 
-    # Partie 2 : Prétraitement car impossible de faire la correlation sans erreurs
     data['Sex'] = data['Sex'].map({'male': 0, 'female': 1})
     data['Embarked'] = data['Embarked'].map({'S': 0, 'C': 1, 'Q': 2})
 
