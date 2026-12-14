@@ -1,62 +1,21 @@
-# 🚢 Titanic Dataset Analysis
+# Titanic: k-nearest neighbours written with NumPy
 
-## 📖 Overview
+First practical of a Python for AI course (Bachelor's degree in AI, Université Côte d'Azur, 2024). The goal was to explore the Titanic passenger data with pandas, then code a k-nearest neighbours classifier without a machine learning library.
 
-The Titanic dataset is one of the most iconic datasets in machine learning and data science. It offers an opportunity to explore **data preprocessing**, **feature engineering**, and **classification models** by predicting the survival of passengers based on various features such as age, gender, class, and more.
+## What the code does
 
-### 🔗 [Dataset Presentation and Resources](https://gitlab.inria.fr/chxu/python-pour-ia-2024/-/tree/main/Python_pandas_numpy?ref_type=heads)
-This repository provides the dataset, essential resources, and guidance for working with **Python**, **Pandas**, and **NumPy** to analyze and build machine learning models.
+- `main.py` answers the exploration questions (size, columns, highest fare, passengers over 60, survival rate by sex and class), then prepares the data: sex and port of embarkation encoded as integers, missing ages replaced by the mean, name, ticket, cabin and id dropped.
+- The first 80% of rows are used for training and the last 20% for testing, without shuffling.
+- `KNN.py` implements the classifier: Euclidean distance to every training passenger, majority vote among the k nearest.
+- Accuracy is printed for k = 2, 5, 10 and 20.
 
----
+The features are not scaled, so the fare and the age dominate the distance. Scaling them, and a shuffled or cross-validated split, would be the next steps.
 
-## 🎯 Objective
+## Run
 
-The main goal is to predict whether a passenger survived the Titanic disaster using machine learning techniques. This involves:
-- Preprocessing the data to handle missing values.
-- Performing exploratory data analysis (EDA).
-- Building and evaluating classification models.
+```bash
+pip install pandas numpy
+python main.py
+```
 
----
-
-## 🚀 Approach
-
-### 1️⃣ Data Preprocessing
-- **Handling Missing Values**:
-  - Imputed missing ages using median values grouped by passenger class and gender.
-  - Filled missing values in categorical features (e.g., Embarked) with the most frequent category.
-- **Feature Encoding**:
-  - Converted categorical variables (e.g., Gender, Embarked) into numerical representations using one-hot encoding.
-
-### 2️⃣ Exploratory Data Analysis (EDA)
-- Analyzed survival rates across different features like **Pclass**, **Sex**, and **Embarked**.
-- Visualized correlations.
-
-### 3️⃣ Machine Learning Models
-
-#### **K-Nearest Neighbors (KNN)**
-- Chose KNN for its simplicity and ability to classify passengers based on their proximity in feature space.
-
-## 📊 Results
-
-| Model                | Accuracy | Precision | Recall |
-|----------------------|----------|-----------|--------|
-| KNN                  | 0.84     | 0.82      | 0.81   |
-
----
-
-## 🛠️ Tools and Libraries
-
-- **Python**
-- **Pandas** & **NumPy**: Data manipulation and analysis.
-- **Matplotlib** & **Seaborn**: Visualizations and insights.
-
----
-
-## ✨ Reflections
-
-Working on the Titanic dataset provided valuable insights into:
-- The importance of preprocessing and EDA in machine learning.
-
----
-
-Feel free to explore the dataset and my implementation in detail. If you have any questions or suggestions, don’t hesitate to reach out! 😊
+The script expects `data/titanic/train.csv`, the training file of the [course repository](https://gitlab.inria.fr/chxu/python-pour-ia-2024/-/tree/main/Python_pandas_numpy?ref_type=heads), which is not included here.
